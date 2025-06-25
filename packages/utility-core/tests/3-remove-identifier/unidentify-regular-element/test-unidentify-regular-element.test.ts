@@ -1,0 +1,36 @@
+import { join } from "node:path";
+import { get_file_and_parse } from "../../utils";
+import { add_identifier, remove_identifier, walk } from "../../../src";
+import { expect, it } from "vitest";
+
+it("should identify regular element", () => {
+  const file_name = "test-file.svelte";
+  const ast = get_file_and_parse(join(__dirname, "../../utils/" + file_name));
+
+  const fragment_with_identifier = add_identifier(ast.fragment, file_name);
+  const fragment_without_identifier = remove_identifier(
+    fragment_with_identifier
+  );
+
+  let has_identifier = false;
+
+  walk(
+    fragment_without_identifier,
+    {},
+    {
+      RegularElement: (node, { next }) => {
+        const node_identifier = node.attributes.find(
+          ({ name }) => name === "data-page-blanche-identifier"
+        );
+        const node_file_id = node.attributes.find(
+          ({ name }) => name === "data-page-blanche-file-id"
+        );
+
+        has_identifier = node_identifier && node_file_id;
+        next();
+      },
+    }
+  );
+
+  expect(has_identifier).toBeFalsy();
+});

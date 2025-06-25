@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Blanche</title>
+    <script defer src="/__page-blanche/app-logic.js" type="module"></script>
+    <style>
+      .layout {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .components {
+        width: 100px;
+        height: 100px;
+        background-color: blue;
+        border: 1px solid black;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <div>
+        <div data-page-blanche-components="regular-element:p">P</div>
+      </div>
+      <div id="iframe"></div>
+      <p id="ast"></p>
+    </div>
+  </body>
+</html>

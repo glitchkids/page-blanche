@@ -1,0 +1,16 @@
+{
+  "name": "@glitch-kids/page-blanche-svelte-monorepo",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build:utility": "pnpm -F @glitch-kids/page-blanche-utility-core build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

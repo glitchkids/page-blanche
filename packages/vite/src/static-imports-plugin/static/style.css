@@ -1,0 +1,30 @@
+[data-page-blanche-identifier] {
+  border: 1px solid red;
+}
+
+[data-page-blanche-wrapper]:hover {
+  background-color: rgba(0, 0, 255, 0.1);
+}
+
+[data-page-blanche-wrapper] {
+  border: 1px solid blue;
+  padding: 4px 0px;
+}
+
+[data-page-blanche-wrapper]:hover {
+  background-color: rgba(0, 0, 255, 0.5);
+}
+
+#delete-zone {
+  display: none;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 2rem;
+  width: 10rem;
+  height: 5rem;
+  background-color: red;
+  border: 1px solid black;
+  justify-content: center;
+  align-items: center;
+}
