@@ -13,7 +13,8 @@ Page Blanche is a **Visual App Builder** for the SvelteKit ecosystem, aiming to 
 
 ## Demo
 
-![](page-blanche-demo.mp4)
+https://github.com/user-attachments/assets/1d65475d-396a-4d37-b098-d0d23e04f72f
+
 
 ## Motivation
 
