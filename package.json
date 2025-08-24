@@ -12,5 +12,8 @@
     "onlyBuiltDependencies": [
       "esbuild"
     ]
+  },
+  "devDependencies": {
+    "tsx": "^4.20.4"
   }
 }
