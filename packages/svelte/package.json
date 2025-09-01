@@ -1,17 +1,22 @@
 {
-  "name": "svelte",
+  "name": "@page-blanche/svelte",
   "version": "1.0.0",
   "description": "",
   "type": "module",
-  "main": "index.js",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsdown"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.13.1",
   "devDependencies": {
+    "tsdown": "^0.14.2",
     "tsx": "^4.20.4",
     "type-fest": "^4.41.0"
   },

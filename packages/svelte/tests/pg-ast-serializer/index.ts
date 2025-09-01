@@ -1,9 +1,7 @@
-import { PBSvelteASTSerializer, SvelteASTBuilder } from "../../src";
-import { readFileSync } from "node:fs";
+import { PBSvelteASTSerializer, SvelteASTBuilder } from '../../src';
+import { readSveltefile } from '../utils';
 
-const source = readFileSync(import.meta.dirname + "\\index.svelte", {
-  encoding: "utf-8",
-});
+const source = readSveltefile();
 
 const serializer = new PBSvelteASTSerializer();
 const builder = new SvelteASTBuilder();

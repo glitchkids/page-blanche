@@ -1,22 +1,26 @@
 {
-  "name": "@glitch-kids/page-blanche-vite-plugin",
+  "name": "@page-blanche/vite-plugin",
   "version": "1.0.0",
   "description": "",
   "type": "module",
-  "main": "src/index.mjs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsdown",
+    "build:watch": "tsdown --watch"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@glitch-kids/page-blanche-utility-core": "workspace:*"
+    "@glitch-kids/page-blanche-utility-core": "workspace:*",
+    "@page-blanche/core": "workspace:*"
   },
   "devDependencies": {
+    "@page-blanche/svelte": "workspace:*",
+    "tsdown": "^0.14.2",
     "tslib": "^2.8.1",
     "typescript": "^5.8.3",
-    "unbuild": "^3.5.0",
     "vite": "^6.2.5"
   }
 }

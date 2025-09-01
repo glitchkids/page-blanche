@@ -1,45 +1,45 @@
-import { PBSvelteASTSerializer } from "./pb-svelte-ast-serializer.js";
-import { SvelteASTBuilder } from "./svelte-ast-builder.js";
-import { SvelteASTTransformer } from "./svelte-ast-transformer.js";
+import type { AST } from 'svelte/compiler';
+import { PageBlancheSvelteSerializer } from './pb-svelte-serializer';
+import { PageBlancheSvelteGenerator } from './pb-svelte-generator';
+import { PageBlancheSvelteModifier } from './pb-svelte-modifier';
 
 export function PBSvelteCore() {
-  const serializer = new PBSvelteASTSerializer();
-  const builder = new SvelteASTBuilder();
-  const transformer = new SvelteASTTransformer();
+  const serializer = new PageBlancheSvelteSerializer();
+  const generator = new PageBlancheSvelteGenerator();
+  const modifier = new PageBlancheSvelteModifier();
 
-  const caches = {};
-
-  return {
-    cache: {
-      getCache: () => caches,
-      cleanCache: () => {
-        for (const key in caches) {
-          delete caches[key];
-        }
-      },
-    },
+  const self = {
     serializer: {
       print: (...args: Parameters<typeof serializer.print>) =>
         serializer.print(...args),
-      serial: (source: string, fileName = "") =>
-        serializer.serializer(source, builder, fileName),
+      serial: (source: string, fileName = '') =>
+        serializer.serializer(source, generator, fileName),
       deserial: (...args: Parameters<typeof serializer.deserializer>) =>
         serializer.deserializer(...args),
     },
-    builder: {
-      build: (...args: Parameters<typeof builder.build>) =>
-        builder.build(...args),
-    },
-    transformer: {
-      addNode: (...args: Parameters<typeof transformer.addNode>) =>
-        transformer.addNode(),
-      removeNode: (...args: Parameters<typeof transformer.removeNode>) =>
-        transformer.removeNode(),
-      html: {
-        modifyText: () => {},
-        modifyAttributes: () => {},
-        addChildren: () => {},
+    generator: {
+      createElement(tag: string, attributes = [], childContent = []) {
+        const node = generator.gen(
+          'RegularElement',
+          tag,
+          attributes,
+          childContent,
+        );
+        return node;
       },
     },
+    modifier: {
+      addNode: (...args: Parameters<typeof modifier.addNode>) =>
+        modifier.addNode(...args),
+      removeNode: (...args: Parameters<typeof modifier.removeNode>) =>
+        modifier.removeNode(...args),
+      setInnerText: (rootNode: any, nodeId: string, innerText: string) => {},
+      setAttribut(rootNode: any, nodeId: string, attributKey: string) {},
+      updateAttribut(rootNode: any, nodeId: string, data: [string, any]) {},
+      removeAttribut(rootNode: any, nodeId: string, attributKey: string) {},
+    },
   };
+  return self;
 }
+
+export type IFramework = ReturnType<typeof PBSvelteCore>;

@@ -1,5 +1,5 @@
 {
-  "name": "@glitch-kids/page-blanche-svelte-monorepo",
+  "name": "page-blanche",
   "version": "1.0.0",
   "description": "",
   "scripts": {
@@ -10,8 +10,12 @@
   "license": "ISC",
   "pnpm": {
     "onlyBuiltDependencies": [
+      "@tailwindcss/oxide",
       "esbuild"
-    ]
+    ],
+    "overrides": {
+      "vite": "npm:rolldown-vite@latest"
+    }
   },
   "devDependencies": {
     "tsx": "^4.20.4"
