@@ -14,7 +14,9 @@
   "license": "ISC",
   "dependencies": {
     "@glitch-kids/page-blanche-utility-core": "workspace:*",
-    "@page-blanche/core": "workspace:*"
+    "@page-blanche/core": "workspace:*",
+    "@page-blanche/ui": "workspace:*",
+    "sirv": "^3.0.1"
   },
   "devDependencies": {
     "@page-blanche/svelte": "workspace:*",

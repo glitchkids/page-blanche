@@ -9,7 +9,10 @@ const config = {
 	kit: {
 		adapter: adapter({
 			pages: 'dist'
-		})
+		}),
+		paths: {
+			assets: 'http://{pg_url}/__page-blanche'
+		}
 	}
 };
 

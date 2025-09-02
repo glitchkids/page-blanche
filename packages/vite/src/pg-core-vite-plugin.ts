@@ -4,6 +4,8 @@ import {
   createCore,
   loadEvents,
 } from '@page-blanche/core';
+import { readFileSync } from 'node:fs';
+import sirv from 'sirv';
 
 export function PageBlancheCoreVitePlugin(
   deps: IPageBlancheCoreDeps,
@@ -19,6 +21,15 @@ export function PageBlancheCoreVitePlugin(
 
   const core = createCore(deps);
 
+  const uiHTMLIndexFile = 'index.html';
+  const uiFolderLocation =
+    import.meta
+      .resolve('@page-blanche/ui/' + uiHTMLIndexFile)
+      .replace(uiHTMLIndexFile, '')
+      .replace('file:///', '') + '/dist/';
+
+  console.log(uiFolderLocation);
+
   return {
     name: 'SveltePageBlanche',
     enforce: 'pre',
@@ -27,17 +38,30 @@ export function PageBlancheCoreVitePlugin(
     // Init websocket events
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        // console.log(req.url);
+        if (
+          req.url?.endsWith('/__page-blanche') ||
+          req.url?.endsWith('/__page-blanche/')
+        ) {
+          const content = readFileSync(uiFolderLocation + uiHTMLIndexFile, {
+            encoding: 'utf-8',
+          });
+          const contentUpdate = content.replaceAll(
+            '{pg_url}',
+            'localhost:' + server._currentServerPort,
+          );
+          res.setHeader('Content-Type', 'text/html');
+          return res.end(contentUpdate);
+        }
         next();
       });
-
+      server.middlewares.use('/__page-blanche', sirv(uiFolderLocation));
       server.ws.on('page_blanche:getAppUrl', () => {
         console.log('Oui !');
         server.ws.send('page_blanche:sendAppUrl', { url: '' });
       });
 
       server.ws.on('connection', (data) => {
-        console.log(data);
+        console.log('Oui !');
       });
       // loadEvents(server, core);
     },
